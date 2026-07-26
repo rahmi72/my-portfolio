@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indra Prasetya — Frontend Developer</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Devicon: tech stack icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+  <!-- Compiled Tailwind CSS -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body class="font-sans bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-950/80 backdrop-blur-md border-b border-gray-200/50 dark:border-gray-800/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Logo -->
+        <a href="#" class="text-xl font-bold text-lime-500">Indra Prasetya</a>
+
+        <!-- Desktop Nav Links -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#about" class="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-lime-500 dark:hover:text-lime-400 transition-colors">About</a>
+          <a href="#skills" class="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-lime-500 dark:hover:text-lime-400 transition-colors">Skills</a>
+          <a href="#contact" class="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-lime-500 dark:hover:text-lime-400 transition-colors">Contact</a>
+        </div>
+
+        <!-- Right Side: Toggle + Hamburger -->
+        <div class="flex items-center gap-3">
+
+          <!-- Dark/Light Toggle -->
+          <button id="theme-toggle" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" aria-label="Toggle theme">
+            <!-- Sun icon (shown in dark mode) -->
+            <svg class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <!-- Moon icon (shown in light mode) -->
+            <svg class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <!-- Hamburger (mobile only) -->
+          <button id="hamburger" class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" aria-label="Toggle menu">
+            <svg id="hamburger-icon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="close-icon" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="md:hidden hidden pb-4">
+        <div class="flex flex-col gap-1">
+          <a href="#about" class="mobile-link px-3 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-lime-500 transition-colors">About</a>
+          <a href="#skills" class="mobile-link px-3 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-lime-500 transition-colors">Skills</a>
+          <a href="#contact" class="mobile-link px-3 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-lime-500 transition-colors">Contact</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <section id="hero" class="relative min-h-screen flex items-center pt-16 overflow-hidden">
+    <!-- Particle Canvas -->
+    <canvas id="particles" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12">
+      <div class="flex flex-col-reverse md:flex-row items-center gap-10 md:gap-14">
+
+        <!-- Text Content -->
+<div class="flex-1 text-center md:text-left hero-stagger">
+  <p class="text-sm font-medium text-lime-500 tracking-wider uppercase mb-3">Hello, I'm</p>
+  <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-4">
+    Indra Prasetya
+  </h1>
+  <div class="text-lg sm:text-xl text-gray-600 dark:text-gray-400 mb-6 h-8">
+    <span id="typing-text"></span><span class="typing-cursor"></span>
+  </div>
+  <p class="text-gray-500 dark:text-gray-500 max-w-lg mb-8 mx-auto md:mx-0 leading-relaxed">
+    A passionate frontend developer crafting clean, responsive, and user-friendly web experiences.
+  </p>
+  <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 bg-lime-500 hover:bg-lime-400 text-gray-900 font-semibold rounded-lg transition-colors duration-200">
+    Get in Touch
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+    </svg>
+  </a>
+</div>
+
+       <!-- Photo -->
+<div class="hero-photo">
+  <div class="animate-float">
+    <div class="relative">
+      <div class="photo-frame w-52 h-64 sm:w-56 sm:h-72 lg:w-60 lg:h-80 rounded-2xl overflow-hidden border-2 border-lime-500/30 shadow-2xl shadow-lime-500/10 bg-gray-100 dark:bg-gray-800">
+        <img src="assets/photo.jpg" alt="Your Name" class="w-full h-full object-cover object-top">
+      </div>
+      <!-- Decorative offset border -->
+      <div class="absolute -bottom-3 -right-3 w-full h-full rounded-2xl border-2 border-lime-500/10 -z-10"></div>
+    </div>
+  </div>
+</div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section id="about" class="py-20 lg:py-28 scroll-mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="fade-in">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-8">
+          About <span class="text-lime-500">Me</span>
+        </h2>
+        <div class="max-w-3xl space-y-4 text-gray-600 dark:text-gray-400 leading-relaxed">
+          <p>
+            I'm Indra Prasetya, a self-taught frontend developer from Probolinggo, East Java, Indonesia. I started my coding journey back in 2018, drawn to the world of web development because of the endless creativity it offers — the ability to turn ideas into something visual and interactive has always fascinated me. Alongside building web interfaces.
+          </p>
+          <p>
+            I'm currently expanding my skills into AI and desktop application development using Python. My goal is to work remotely as a freelancer for international companies, bringing both design sensibility and technical problem-solving to every project. Outside of code, I have a strong interest in design and I'm someone who thrives on challenges — the harder the problem, the more motivated I get.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SKILLS ===================== -->
+  <section id="skills" class="py-20 lg:py-28 bg-gray-50 dark:bg-gray-900/50 scroll-mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="fade-in text-center mb-14">
+        <h2 class="text-3xl sm:text-4xl font-bold">
+          My <span class="text-lime-500">Skills</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- HTML -->
+        <div class="fade-in group p-6 bg-white dark:bg-gray-800/50 rounded-xl border border-gray-200 dark:border-gray-700/50 hover:border-lime-500/50 hover:shadow-lg hover:shadow-lime-500/5 transition-all duration-300">
+          <div class="w-14 h-14 flex items-center justify-center rounded-lg bg-orange-100 dark:bg-orange-500/10 mb-4">
+            <i class="devicon-html5-plain text-orange-500 text-2xl"></i>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">HTML</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Semantic markup, accessibility, and SEO-friendly structure.</p>
+        </div>
+
+        <!-- Tailwind CSS -->
+        <div class="fade-in group p-6 bg-white dark:bg-gray-800/50 rounded-xl border border-gray-200 dark:border-gray-700/50 hover:border-lime-500/50 hover:shadow-lg hover:shadow-lime-500/5 transition-all duration-300">
+          <div class="w-14 h-14 flex items-center justify-center rounded-lg bg-cyan-100 dark:bg-cyan-500/10 mb-4">
+            <i class="devicon-tailwindcss-original text-cyan-500 text-2xl"></i>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">Tailwind CSS</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Utility-first CSS for rapid and consistent UI development.</p>
+        </div>
+
+        <!-- JavaScript -->
+        <div class="fade-in group p-6 bg-white dark:bg-gray-800/50 rounded-xl border border-gray-200 dark:border-gray-700/50 hover:border-lime-500/50 hover:shadow-lg hover:shadow-lime-500/5 transition-all duration-300">
+          <div class="w-14 h-14 flex items-center justify-center rounded-lg bg-yellow-100 dark:bg-yellow-500/10 mb-4">
+            <i class="devicon-javascript-plain text-yellow-500 text-2xl"></i>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">JavaScript</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Interactive features, DOM manipulation, and modern ES6+.</p>
+        </div>
+
+        <!-- Python -->
+        <div class="fade-in group p-6 bg-white dark:bg-gray-800/50 rounded-xl border border-gray-200 dark:border-gray-700/50 hover:border-lime-500/50 hover:shadow-lg hover:shadow-lime-500/5 transition-all duration-300">
+          <div class="w-14 h-14 flex items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-500/10 mb-4">
+            <i class="devicon-python-plain text-blue-500 text-2xl"></i>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">Python</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Scripting, automation, and backend development basics.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section id="contact" class="py-20 lg:py-28 scroll-mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="fade-in text-center mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4">
+          Get in <span class="text-lime-500">Touch</span>
+        </h2>
+        <p class="text-gray-500 dark:text-gray-400 max-w-md mx-auto">
+          Feel free to reach out for collaborations, opportunities, or just a friendly chat.
+        </p>
+      </div>
+
+      <div class="fade-in flex flex-col sm:flex-row items-center justify-center gap-4">
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/profile.php?id=100009167004186" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 px-6 py-3.5 bg-white dark:bg-gray-800/50 rounded-xl border border-gray-200 dark:border-gray-700/50 hover:border-blue-500/50 hover:shadow-lg hover:shadow-blue-500/5 transition-all duration-300 w-full sm:w-auto justify-center">
+          <svg class="w-6 h-6 text-blue-500" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+          <span class="font-medium">Facebook</span>
+        </a>
+
+        <!-- Telegram -->
+        <a href="https://t.me/Panci87" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 px-6 py-3.5 bg-white dark:bg-gray-800/50 rounded-xl border border-gray-200 dark:border-gray-700/50 hover:border-sky-500/50 hover:shadow-lg hover:shadow-sky-500/5 transition-all duration-300 w-full sm:w-auto justify-center">
+          <svg class="w-6 h-6 text-sky-500" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+          <span class="font-medium">Telegram</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="py-6 border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-center text-sm text-gray-400 dark:text-gray-600">
+        &copy; 2026 Indra Prasetya. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="./js/script.js"></script>
+</body>
+</html>
